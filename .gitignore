@@ -1,0 +1,11 @@
+backend/.venv/
+backend/storage/
+backend/*.db
+backend/.env
+*.pt
+__pycache__/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+samples/*
+!samples/README.md

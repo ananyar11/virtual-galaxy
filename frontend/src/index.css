@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+body { @apply bg-slate-950 text-slate-200 antialiased; }
+
+@utility card { @apply rounded-xl border border-slate-800 bg-slate-900/70; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40; }
+@utility btn-primary { @apply btn bg-red-600 text-white hover:bg-red-500; }
+@utility btn-ghost { @apply btn border border-slate-700 text-slate-200 hover:bg-slate-800; }
+@utility btn-ok { @apply btn bg-emerald-600 text-white hover:bg-emerald-500; }
+@utility input { @apply w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-red-500; }
+@utility label { @apply mb-1 block text-xs font-medium tracking-wide text-slate-400 uppercase; }
+@utility th { @apply px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-400 uppercase; }
+@utility td { @apply px-3 py-2 text-sm; }

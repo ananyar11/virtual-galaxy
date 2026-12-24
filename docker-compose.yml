@@ -1,0 +1,33 @@
+# Full stack: PostgreSQL + FastAPI/YOLO backend + React dashboard (nginx).
+#   docker compose up --build      ->  http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: campusguard
+      POSTGRES_PASSWORD: campusguard
+      POSTGRES_DB: campusguard
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campusguard"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      CG_DATABASE_URL: postgresql+psycopg://campusguard:campusguard@db:5432/campusguard
+      CG_JWT_SECRET: ${CG_JWT_SECRET:-please-set-a-long-random-secret-in-your-env-file}
+      CG_STORAGE_DIR: /data
+    volumes: [storage:/data]
+    depends_on:
+      db: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+
+volumes:
+  pgdata:
+  storage:
