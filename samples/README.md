@@ -31,7 +31,7 @@ Add `--webcam` to also add your laptop webcam as a live camera.
 2. **Free stock footage.** Pexels and Pixabay have free-licence clips of people in libraries, corridors, parking lots and streets. Search for "cctv", "people walking corridor", "parking lot night".
 3. **Research datasets.** VIRAT (parking lots and vehicles) and the UCF-Crime and RWF-2000 datasets are for non-commercial research only. Read their licences before using them in a product demo.
 
-The video files in this folder are ignored by git.
+The 7 clips below are included in the repository (about 9 MB), so the full demo works right after cloning. Clips you add yourself are picked up the same way.
 
 ## Clips currently in this folder
 
